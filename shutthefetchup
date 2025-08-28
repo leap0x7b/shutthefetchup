@@ -1,6 +1,27 @@
 #!/bin/sh
 RED=$(printf "\033[1;31m")
+GREEN=$(printf "\033[32m")
 NORMAL=$(printf "\033[0m")
+BLUE=$(printf "\033[34m")
+CYAN=$(printf "\033[36m")
+WHITE=$(printf "\033[37m")
+YELLOW=$(printf "\033[33m")
+PURPLE=$(printf "\033[35m")
+
+# CONFIG
+CONFIG_FILE="$HOME/.config/shutthefetchup/config"
+
+# If there is no config – create a default one.
+if [[ ! -f "$CONFIG_FILE" ]]; then
+    mkdir -p "$(dirname "$CONFIG_FILE")"
+	echo -e "COLOR_NAME=RED" >> "$CONFIG_FILE"
+fi
+
+# Load values from the config
+source "$CONFIG_FILE"
+
+# Value of the color
+COLOR=${!COLOR_NAME}
 
 colors1() {
     for i in 0 1 2 3 4 5 6 7; do
@@ -15,17 +36,17 @@ colors2() {
 }
 
 cat <<EOF
-${RED}  _____ _______   shutthe@fuckup
-${RED} / ____|__   __|  ${NORMAL}--------------
-${RED}| (___    | |     I dont care:${NORMAL} about your fetch stuff
-${RED} \___ \   | |     In fact,:${NORMAL} I'm getting tired of all of this BS
-${RED} ____) |  | |     ramfetch, a fetch that displays memory i-:${NORMAL} SHUT UP
-${RED}|_____/   |_|     yfetch - a minimal command-li-:${NORMAL} FUCK OFF
-${RED} ______ _    _    cpufetch - Simplistic yet fa-:${NORMAL} NO ITS NOT FANCY ITS OVERDONE
-${RED}|  ____| |  | |   blablablafetc-:${NORMAL} GET THE FUCK OUT OF MY REDDIT FRONTPAGE
-${RED}| |__  | |  | |   If I saw one more fetch BS:${NORMAL} I'll fucking destroy my computer
-${RED}|  __| | |  | |   and never use:${NORMAL} Reddit ever again
-${RED}| |    | |__| |   ${NORMAL}
-${RED}|_|     \____/    ${NORMAL}$(colors1)
+${COLOR}  _____ _______   shutthe@fuckup
+${COLOR} / ____|__   __|  ${NORMAL}--------------
+${COLOR}| (___    | |     I dont care:${NORMAL} about your fetch stuff
+${COLOR} \___ \   | |     In fact,:${NORMAL} I'm getting tired of all of this BS
+${COLOR} ____) |  | |     ramfetch, a fetch that displays memory i-:${NORMAL} SHUT UP
+${COLOR}|_____/   |_|     yfetch - a minimal command-li-:${NORMAL} FUCK OFF
+${COLOR} ______ _    _    cpufetch - Simplistic yet fa-:${NORMAL} NO ITS NOT FANCY ITS OVERDONE
+${COLOR}|  ____| |  | |   blablablafetc-:${NORMAL} GET THE FUCK OUT OF MY REDDIT FRONTPAGE
+${COLOR}| |__  | |  | |   If I saw one more fetch BS:${NORMAL} I'll fucking destroy my computer
+${COLOR}|  __| | |  | |   and never use:${NORMAL} Reddit ever again
+${COLOR}| |    | |__| |   ${NORMAL}
+${COLOR}|_|     \____/    ${NORMAL}$(colors1)
                   $(colors2)
 EOF
